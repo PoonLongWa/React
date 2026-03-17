@@ -1,0 +1,40 @@
+import { createStackNavigator } from '@react-navigation/stack';
+import { NavigationContainer } from '@react-navigation/native';
+import React, { useState } from 'react';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import HomeScreen from './HomeScreen';
+import LoginScreen from './LoginScreen';
+
+const Stack =createStackNavigator();
+
+const App = () => {
+
+  return (
+<NavigationContainer>
+         <Stack.Navigator initialRouteName="LoginScreen">
+           <Stack.Screen name="LoginScreen" component={LoginScreen} />
+           <Stack.Screen name="HomeScreen" component={HomeScreen} />
+         </Stack.Navigator>
+       </NavigationContainer>
+
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  input:{
+  borderColor: 'black',
+  borderWidth: 1
+  },
+
+  
+
+
+});
+
+export default App;
